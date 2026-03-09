@@ -215,3 +215,55 @@ class AnalysisChatError(BaseModel):
 
 
 AnalysisChatResponse = Union[AnalysisChatSuccess, AnalysisChatError]
+
+
+# ==================== 自然语言直接查询并返回结果 ====================
+
+class QueryExecuteRequest(GenerateSQLRequest):
+    """自然语言查询并执行请求"""
+    db_connection_string: Optional[str] = Field(
+        default=None,
+        description="数据库连接字符串，不传则使用默认实验数据库 (SQLite)"
+    )
+
+
+class QueryResultColumn(BaseModel):
+    """结果集列定义"""
+    name: str
+    type: str = "string"
+
+
+class QueryResultRow(BaseModel):
+    """结果集行数据"""
+    values: List[Any]
+
+
+class QueryExecuteSuccess(BaseModel):
+    """查询执行成功响应"""
+    request_id: Optional[str] = None
+    status: Literal["ok"] = "ok"
+    user_query: str
+    generated_sql: str
+    intent_summary: str
+    columns: List[QueryResultColumn]
+    rows: List[QueryResultRow]
+    row_count: int
+    execution_time_ms: float
+    metric_formula: Optional[MetricFormula] = None
+    assumptions: List[str] = Field(default_factory=list)
+    warnings: List[str] = Field(default_factory=list)
+    security_review: Optional[SecurityReview] = None
+    confidence: float = 0.0
+
+
+class QueryExecuteError(BaseModel):
+    """查询执行失败响应"""
+    request_id: Optional[str] = None
+    status: Literal["error"] = "error"
+    error_code: str
+    message: str
+    generated_sql: Optional[str] = None
+    required_fields_hint: List[str] = Field(default_factory=list)
+
+
+QueryExecuteResponse = Union[QueryExecuteSuccess, QueryExecuteError]
