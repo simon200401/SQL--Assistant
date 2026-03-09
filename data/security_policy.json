@@ -1,0 +1,71 @@
+{
+  "policy_version": "1.0.0",
+  "pass_threshold": 90,
+  "warn_threshold": 70,
+  "max_join_count": 5,
+  "pii_keywords": [
+    "phone",
+    "mobile",
+    "email",
+    "id_card",
+    "bank_card",
+    "password",
+    "身份证",
+    "手机号"
+  ],
+  "sensitive_field_names": [],
+  "big_table_keywords": [
+    "order",
+    "orders",
+    "event",
+    "events",
+    "log",
+    "logs",
+    "track",
+    "tracks",
+    "click_logs"
+  ],
+  "block_on_high_violation_in_safe_mode": true,
+  "rules": {
+    "read_only": {
+      "enabled": true,
+      "severity": "high",
+      "penalty": 60
+    },
+    "single_statement": {
+      "enabled": true,
+      "severity": "high",
+      "penalty": 45
+    },
+    "no_select_star": {
+      "enabled": true,
+      "severity": "medium",
+      "penalty": 20
+    },
+    "limit_required": {
+      "enabled": true,
+      "severity": "medium",
+      "penalty": 18
+    },
+    "join_condition": {
+      "enabled": true,
+      "severity": "high",
+      "penalty": 55
+    },
+    "join_count": {
+      "enabled": true,
+      "severity": "medium",
+      "penalty": 12
+    },
+    "pii_scan": {
+      "enabled": true,
+      "severity": "high",
+      "penalty": 35
+    },
+    "big_table_where": {
+      "enabled": true,
+      "severity": "medium",
+      "penalty": 15
+    }
+  }
+}

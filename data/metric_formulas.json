@@ -1,0 +1,128 @@
+{
+  "active_user_count": {
+    "metric_key": "active_user_count",
+    "metric_name": "活跃用户数",
+    "description": "统计行为事件中的去重活跃用户",
+    "numerator": "COUNT(DISTINCT user_id)",
+    "denominator": "1",
+    "expression": "COUNT(DISTINCT user_id)",
+    "unit": "人",
+    "tags": [
+      "用户",
+      "活跃"
+    ],
+    "updated_at": "2026-03-09T02:39:11+00:00"
+  },
+  "avg_order_amount": {
+    "metric_key": "avg_order_amount",
+    "metric_name": "客单价",
+    "description": "支付订单平均金额",
+    "numerator": "SUM(pay_amount) WHERE status IN ('paid','success','completed')",
+    "denominator": "COUNT(DISTINCT order_id) WHERE status IN ('paid','success','completed')",
+    "expression": "SUM(pay_amount)/COUNT(DISTINCT order_id)",
+    "unit": "元/单",
+    "tags": [
+      "支付",
+      "均值"
+    ],
+    "updated_at": "2026-03-09T02:39:11+00:00"
+  },
+  "gmv": {
+    "metric_key": "gmv",
+    "metric_name": "GMV",
+    "description": "统计支付成功订单金额求和",
+    "numerator": "SUM(pay_amount) WHERE status IN ('paid','success','completed')",
+    "denominator": "1",
+    "expression": "SUM(pay_amount)",
+    "unit": "元",
+    "tags": [
+      "交易额",
+      "收入"
+    ],
+    "updated_at": "2026-03-09T02:39:11+00:00"
+  },
+  "new_user_count": {
+    "metric_key": "new_user_count",
+    "metric_name": "新增用户数",
+    "description": "统计注册新增用户",
+    "numerator": "COUNT(DISTINCT user_id)",
+    "denominator": "1",
+    "expression": "COUNT(DISTINCT user_id)",
+    "unit": "人",
+    "tags": [
+      "用户",
+      "新增"
+    ],
+    "updated_at": "2026-03-09T02:39:11+00:00"
+  },
+  "order_count": {
+    "metric_key": "order_count",
+    "metric_name": "订单数",
+    "description": "统计下单订单总量",
+    "numerator": "COUNT(order_id)",
+    "denominator": "1",
+    "expression": "COUNT(order_id)",
+    "unit": "单",
+    "tags": [
+      "订单",
+      "规模"
+    ],
+    "updated_at": "2026-03-09T02:39:11+00:00"
+  },
+  "order_user_count": {
+    "metric_key": "order_user_count",
+    "metric_name": "下单用户数",
+    "description": "统计时间窗口内下单去重用户",
+    "numerator": "COUNT(DISTINCT user_id)",
+    "denominator": "1",
+    "expression": "COUNT(DISTINCT user_id)",
+    "unit": "人",
+    "tags": [
+      "用户",
+      "下单"
+    ],
+    "updated_at": "2026-03-09T02:39:11+00:00"
+  },
+  "paid_order_count": {
+    "metric_key": "paid_order_count",
+    "metric_name": "支付订单数",
+    "description": "统计支付成功订单量",
+    "numerator": "COUNT(DISTINCT order_id) WHERE status IN ('paid','success','completed')",
+    "denominator": "1",
+    "expression": "COUNT(DISTINCT order_id)",
+    "unit": "单",
+    "tags": [
+      "支付",
+      "订单"
+    ],
+    "updated_at": "2026-03-09T02:39:11+00:00"
+  },
+  "pay_rate": {
+    "metric_key": "pay_rate",
+    "metric_name": "支付转化率",
+    "description": "下单到支付的转化率",
+    "numerator": "COUNT(DISTINCT paid_order_id)",
+    "denominator": "COUNT(DISTINCT order_id)",
+    "expression": "COUNT(DISTINCT paid_order_id)/COUNT(DISTINCT order_id)",
+    "unit": "%",
+    "tags": [
+      "转化",
+      "支付"
+    ],
+    "updated_at": "2026-03-09T02:39:11+00:00"
+  },
+  "repeat_purchase_user_count": {
+    "metric_key": "repeat_purchase_user_count",
+    "metric_name": "复购用户数",
+    "description": "统计订单数>1的去重用户",
+    "numerator": "COUNT(DISTINCT user_id WHERE user_order_count>1)",
+    "denominator": "1",
+    "expression": "COUNT(DISTINCT repeat_user_id)",
+    "unit": "人",
+    "tags": [
+      "复购",
+      "用户"
+    ],
+    "updated_at": "2026-03-09T02:39:11+00:00"
+  }
+}

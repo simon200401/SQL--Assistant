@@ -1,0 +1,27 @@
+{
+  "request_id": "req_demo_001",
+  "user_query": "统计最近30天各渠道下单用户数，按用户数降序",
+  "dialect": "postgresql",
+  "schema": {
+    "tables": [
+      {
+        "name": "orders",
+        "columns": [
+          {"name": "order_id", "type": "bigint"},
+          {"name": "user_id", "type": "bigint"},
+          {"name": "channel", "type": "varchar"},
+          {"name": "created_at", "type": "timestamp"}
+        ]
+      }
+    ],
+    "relations": []
+  },
+  "constraints": {
+    "safe_mode": true,
+    "read_only": true,
+    "max_rows": 1000,
+    "default_timezone": "Asia/Shanghai",
+    "allow_cte": true,
+    "need_alternatives": true
+  }
+}

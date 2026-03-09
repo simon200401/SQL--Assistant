@@ -1,0 +1,57 @@
+{
+  "tables": [
+    {
+      "name": "orders",
+      "comment": "订单表",
+      "columns": [
+        {"name": "order_id", "type": "integer", "comment": "订单ID"},
+        {"name": "user_id", "type": "integer", "comment": "用户ID"},
+        {"name": "channel", "type": "text", "comment": "渠道"},
+        {"name": "status", "type": "text", "comment": "订单状态"},
+        {"name": "pay_amount", "type": "real", "comment": "支付金额"},
+        {"name": "created_at", "type": "text", "comment": "下单时间"},
+        {"name": "paid_at", "type": "text", "comment": "支付时间"}
+      ]
+    },
+    {
+      "name": "users",
+      "comment": "用户表",
+      "columns": [
+        {"name": "user_id", "type": "integer", "comment": "用户ID"},
+        {"name": "user_name", "type": "text", "comment": "用户名"},
+        {"name": "province", "type": "text", "comment": "省份"},
+        {"name": "channel", "type": "text", "comment": "注册渠道"},
+        {"name": "created_at", "type": "text", "comment": "创建时间"},
+        {"name": "registered_at", "type": "text", "comment": "注册时间"}
+      ]
+    },
+    {
+      "name": "order_items",
+      "comment": "订单明细",
+      "columns": [
+        {"name": "item_id", "type": "integer", "comment": "行ID"},
+        {"name": "order_id", "type": "integer", "comment": "订单ID"},
+        {"name": "sku_id", "type": "integer", "comment": "SKU"},
+        {"name": "quantity", "type": "integer", "comment": "数量"},
+        {"name": "item_amount", "type": "real", "comment": "明细金额"},
+        {"name": "created_at", "type": "text", "comment": "创建时间"}
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "left_table": "orders",
+      "left_column": "user_id",
+      "right_table": "users",
+      "right_column": "user_id",
+      "type": "explicit"
+    },
+    {
+      "left_table": "order_items",
+      "left_column": "order_id",
+      "right_table": "orders",
+      "right_column": "order_id",
+      "type": "explicit"
+    }
+  ]
+}
